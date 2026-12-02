@@ -1,0 +1,12 @@
+{
+  "target": 10000,
+  "existing_products": 1297,
+  "unique_eligible_candidates": 9938,
+  "new_selected": 8641,
+  "source_failures": [
+    {
+      "source": "xyxx",
+      "error": "No cached feed; live access is required."
+    }
+  ]
+}

@@ -1,134 +1,50 @@
-import React, { useContext } from 'react'
+import { useContext, useEffect, useRef, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { ShopContext } from '../Context/ShopContext'
-import { FiTrash2 } from 'react-icons/fi'
-import { IoMdAdd, IoMdRemove } from 'react-icons/io'
-
-const Cart = () => {
-  const {
-    cart,
-    clearCart,
-    removeFromCart,
-    increaseQuantity,
-    decreaseQuantity,
-    quantity,
-    total,
-  } = useContext(ShopContext)
-
-  return (
-    <div className='max-w-7xl mx-auto mt-28 px-6 flex flex-col lg:flex-row gap-8 mb-20'>
-
-      {/* LEFT : SHOPPING CART */}
-      <div className='lg:w-2/3 bg-white rounded-lg shadow p-6'>
-        {/* Header */}
-        <div className='flex justify-between items-center border-b pb-4'>
-          <h1 className='text-2xl font-semibold'>Shopping Cart</h1>
-          <div className='flex items-center gap-6'>
-            <span className='text-gray-600'>Items: ({quantity})</span>
-            <FiTrash2
-              onClick={clearCart}
-              className='text-red-500 text-xl cursor-pointer'
-            />
-          </div>
-        </div>
-
-        {/* Table Head */}
-        <div className='grid grid-cols-[3fr_1fr_1fr_1fr] text-gray-500 font-semibold mt-6 pb-2 border-b'>
-          <span>Products Description</span>
-          <span>Quantity</span>
-          <span>Price</span>
-          <span>Total</span>
-        </div>
-
-        {/* Items */}
-        {cart.length > 0 ? (
-          cart.map(item => (
-            <div
-              key={item.id}
-              className='grid grid-cols-[3fr_1fr_1fr_1fr] items-center py-4 border-b'
-            >
-              {/* Product */}
-              <div className='flex items-center gap-4'>
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  className='w-16 h-16 object-cover rounded'
-                />
-                <div>
-                  <p className='font-medium'>{item.name}</p>
-                  <button
-                    onClick={() => removeFromCart(item.id)}
-                    className='flex items-center gap-1 text-red-500 text-sm mt-1'
-                  >
-                    <FiTrash2 /> Remove
-                  </button>
-                </div>
-              </div>
-
-              {/* Quantity */}
-              <div className='flex items-center gap-3'>
-                <button
-                  onClick={() => decreaseQuantity(item.id)}
-                  className='w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center'
-                >
-                  <IoMdRemove />
-                </button>
-
-                <span>{item.amount}</span>
-
-                <button
-                  onClick={() => increaseQuantity(item.id)}
-                  className='w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center'
-                >
-                  <IoMdAdd />
-                </button>
-              </div>
-
-              {/* Price */}
-              <p>${item.price}</p>
-
-              {/* Total */}
-              <p className='font-semibold'>
-                ${item.price * item.amount}
-              </p>
-            </div>
-          ))
-        ) : (
-          <p className='text-gray-500 mt-6'>Your cart is empty</p>
-        )}
-      </div>
-
-      {/* RIGHT : CART SUMMARY */}
-      <div className='lg:w-1/3 bg-gray-50 rounded-lg shadow p-6 h-fit'>
-        <h2 className='text-lg font-semibold border-b pb-4'>
-          Cart Summary
-        </h2>
-
-        <div className='flex justify-between mt-4 text-gray-700'>
-          <span>Items:</span>
-          <span>{quantity}</span>
-        </div>
-
-        <div className='flex justify-between mt-2 text-gray-700'>
-          <span>Subtotal</span>
-          <span>{total}</span>
-        </div>
-
-        <div className='flex justify-between mt-2 text-gray-700'>
-          <span>Shipping Fee</span>
-          <span>Free</span>
-        </div>
-
-        <div className='flex justify-between mt-3 font-semibold text-lg'>
-          <span>Total Cost</span>
-          <span>{total}</span>
-        </div>
-
-        <button className='w-full bg-green-500 hover:bg-green-600 text-white py-3 rounded mt-6 text-lg'>
-          CHECKOUT
-        </button>
-      </div>
-    </div>
-  )
+import AccountGate from '../Components/AccountGate'
+import { AddressForm } from '../Components/AddressForm'
+import { api, money } from '../lib/api'
+import { payForOrder } from '../lib/payments'
+function CartContent() {
+  const { cart,quantity,totalPaise,busy,removeFromCart,increaseQuantity,decreaseQuantity,clearCart,refreshAccount }=useContext(ShopContext)
+  const [addresses,setAddresses]=useState([])
+  const [addressId,setAddressId]=useState('')
+  const [showAddress,setShowAddress]=useState(false)
+  const [addressLoading,setAddressLoading]=useState(true)
+  const [delivery,setDelivery]=useState(null)
+  const [deliveryLoading,setDeliveryLoading]=useState(false)
+  const [paying,setPaying]=useState(false)
+  const [error,setError]=useState('')
+  const checkoutRef=useRef(null)
+  const navigate=useNavigate()
+  async function loadAddresses(selectId) {
+    setAddressLoading(true)
+    try {const data=await api('/addresses');setAddresses(data);setAddressId(String(selectId||data.find(a=>a.is_default)?.id||data[0]?.id||''))}
+    catch(e){setError(e.message)}finally{setAddressLoading(false)}
+  }
+  useEffect(()=>{loadAddresses()},[])
+  const address=addresses.find(a=>a.id===Number(addressId))
+  useEffect(()=>{
+    if(!address){setDelivery(null);return}
+    const controller=new AbortController()
+    setDelivery(null);setDeliveryLoading(true);setError('')
+    api(`/delivery/${address.pincode}?subtotal_paise=${totalPaise}`,{signal:controller.signal}).then(setDelivery).catch(e=>{if(e.name!=='AbortError')setError(e.message)}).finally(()=>{if(!controller.signal.aborted)setDeliveryLoading(false)})
+    return ()=>controller.abort()
+  },[addressId,address?.pincode,totalPaise])
+  async function checkout(e) {
+    e.preventDefault();setPaying(true);setError('')
+    const fingerprint=JSON.stringify([addressId,...cart.map(i=>[i.variant_id,i.amount,i.price_paise])])
+    if(checkoutRef.current?.fingerprint!==fingerprint)checkoutRef.current={fingerprint,key:crypto.randomUUID()}
+    try {
+      const order=await api('/orders',{method:'POST',body:{address_id:Number(addressId),checkout_key:checkoutRef.current.key}})
+      if(order.status==='pending_payment')await payForOrder(order.id)
+      else if(['cancelled','returned'].includes(order.status)){checkoutRef.current=null;throw new Error('That checkout was closed. Please start a new checkout.')}
+      await refreshAccount();navigate('/orders')
+    }catch(e){setError(e.message)}finally{setPaying(false)}
+  }
+  const invalid=cart.some(i=>!i.active||!i.variant_active||i.amount>i.stock)
+  return <div className="page"><nav className="checkout-steps">BAG <span>—</span> ADDRESS <span>—</span> PAYMENT</nav><h1>Shopping bag</h1>{!cart.length?<div className="empty"><p>Your bag is empty.</p><Link className="primary" to="/shop">EXPLORE THE COLLECTION</Link></div>:<div className="cart-layout"><div><section className="panel"><div className="section-heading"><h2>{quantity} items</h2><button disabled={busy||paying} onClick={clearCart}>Clear bag</button></div>{cart.map(item=><article className="cart-row" key={item.cart_item_id}><Link to={`/product/${item.id}`}><img src={item.image} alt={item.name}/></Link><div><strong className="price-note">{item.brand}</strong><h3>{item.name}</h3><p className="variant-label">Size: {item.size} · Colour: {item.color}</p><p>{money(item.price_paise)}</p>{(!item.active||!item.variant_active)&&<p className="error">This variant is unavailable. Remove it or choose another size.</p>}{item.amount>item.stock&&<p className="error">Only {item.stock} currently available. An unpaid order may already hold a reservation; check My orders.</p>}<button disabled={busy||paying} onClick={()=>removeFromCart(item.variant_id)}>Remove</button></div><div className="quantity"><button aria-label={`Decrease ${item.name}, ${item.size}`} disabled={busy||paying} onClick={()=>decreaseQuantity(item.variant_id)}>−</button><span>{item.amount}</span><button aria-label={`Increase ${item.name}, ${item.size}`} disabled={busy||paying||item.amount>=item.stock} onClick={()=>increaseQuantity(item.variant_id)}>+</button></div><strong>{money(item.price_paise*item.amount)}</strong></article>)}</section>
+    <section className="panel checkout-addresses"><div className="section-heading"><h2>Deliver to</h2><button className="outline-primary" disabled={paying} onClick={()=>setShowAddress(!showAddress)}>ADD ADDRESS</button></div>{addressLoading?<p>Loading saved addresses…</p>:addresses.length?<div className="checkout-address-list">{addresses.map(a=><label className={addressId===String(a.id)?'address-choice selected':'address-choice'} key={a.id}><input type="radio" name="address" value={a.id} checked={addressId===String(a.id)} disabled={paying} onChange={()=>setAddressId(String(a.id))}/><span><strong>{a.name} {a.is_default&&<small>DEFAULT</small>}</strong><span>{a.line1}, {a.line2&&`${a.line2}, `}{a.city}, {a.state} – {a.pincode}</span><span>Mobile: {a.phone}</span></span></label>)}</div>:<p>Add a saved address to continue.</p>}<Link className="text-link" to="/addresses">Manage saved addresses</Link></section>{showAddress&&<AddressForm onCancel={()=>setShowAddress(false)} disabled={paying} onSaved={async saved=>{await loadAddresses(saved.id);setShowAddress(false)}}/>}</div>
+    <form className="panel checkout" onSubmit={checkout}><h2>PRICE DETAILS ({quantity} items)</h2><p className="section-heading"><span>Items subtotal</span><strong>{money(totalPaise)}</strong></p><p className="section-heading"><span>Shipping</span><strong>{delivery?delivery.shipping_paise?money(delivery.shipping_paise):'FREE':'Choose address'}</strong></p><p className="section-heading"><span>Total</span><strong>{money(totalPaise+(delivery?.shipping_paise||0))}</strong></p>{deliveryLoading&&<p>Checking delivery…</p>}{delivery&&<div className="delivery-summary"><strong>{delivery.serviceable?'Estimated delivery':'Outside service area'}</strong>{delivery.serviceable&&<p>{delivery.earliest_date} – {delivery.latest_date}</p>}<p className="price-note">{delivery.note}</p>{totalPaise<delivery.free_shipping_threshold_paise&&<p>Add {money(delivery.free_shipping_threshold_paise-totalPaise)} for free shipping.</p>}</div>}{error&&<p className="error" role="alert">{error}</p>}<button className="primary" disabled={busy||paying||invalid||!address||!delivery?.serviceable||deliveryLoading}>{paying?'PROCESSING…':'PLACE ORDER & PAY'}</button><Link to="/orders">View orders / retry a payment</Link></form></div>}</div>
 }
-
-export default Cart
+export default function Cart(){return <AccountGate><CartContent/></AccountGate>}

@@ -1,42 +1,27 @@
-import React from "react"
-import { Routes, Route } from "react-router-dom"
-
-import Navbar from "./Components/Navbar"
-import Footer from "./Components/Footer"
-
-import Homepage from "./Pages/Homepage"
-import Cart from "./Pages/Cart"
-import ProductDetails from "./Pages/ProductDetails"
-import Login from "./Pages/Auth/Login"
-import Signup from "./Pages/Auth/Signup"
-import About from "./Pages/About"
-import Shop from "./Pages/Shop"
-import Contact from "./Pages/Contact"
-
-
-const App = () => {
-  return (
-    <div className="flex flex-col min-h-screen">
-      <Navbar />
-
-      {/* NO padding here */}
-      <main className="flex-1">
-        <Routes>
-          <Route path="/" element={<Homepage />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/signup" element={<Signup />} />
-          <Route path="/cart" element={<Cart />} />
-          <Route path="/product/:id" element={<ProductDetails />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/shop" element={<Shop />} />
-          <Route path="/contact" element={<Contact />} />
-
-        </Routes>
-      </main>
-
-      <Footer />
-    </div>
-  )
+import { useEffect } from 'react'
+import { Routes, Route, Link, useLocation } from 'react-router-dom'
+import Navbar from './Components/Navbar'
+import Footer from './Components/Footer'
+import Homepage from './Pages/Homepage'
+import Cart from './Pages/Cart'
+import ProductDetails from './Pages/ProductDetails'
+import Login from './Pages/Auth/Login'
+import About from './Pages/About'
+import Shop from './Pages/Shop'
+import Contact from './Pages/Contact'
+import Wishlist from './Pages/Wishlist'
+import Orders from './Pages/Orders'
+import Admin from './Pages/Admin'
+import Addresses from './Pages/Addresses'
+export default function App() {
+  const { pathname } = useLocation()
+  useEffect(() => { window.scrollTo({ top: 0 }) }, [pathname])
+  return <div className="app"><Navbar /><main className="app-main"><Routes>
+    <Route path="/" element={<Homepage />} /><Route path="/shop" element={<Shop />} />
+    <Route path="/login" element={<Login />} /><Route path="/signup" element={<Login />} />
+    <Route path="/cart" element={<Cart />} /><Route path="/product/:id" element={<ProductDetails />} />
+    <Route path="/wishlist" element={<Wishlist />} /><Route path="/orders" element={<Orders />} />
+    <Route path="/addresses" element={<Addresses />} /><Route path="/admin/*" element={<Admin />} /><Route path="/about" element={<About />} />
+    <Route path="/contact" element={<Contact />} /><Route path="*" element={<div className="page empty"><h1>Page not found</h1><Link to="/shop">Back to shop</Link></div>} />
+  </Routes></main><Footer /></div>
 }
-
-export default App

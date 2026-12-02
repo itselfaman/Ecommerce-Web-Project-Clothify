@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:netlify": "node scripts/build-netlify.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },

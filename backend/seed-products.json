@@ -1,0 +1,172 @@
+[
+  {
+    "id": 1,
+    "name": "Simple Top and Pant for Kids",
+    "category": "Kids",
+    "price_paise": 199000,
+    "image": "/products/ml2.jpg",
+    "stock": 20,
+    "active": true,
+    "description": "Simple Top and Pant for Kids. A versatile addition to your kids wardrobe, selected for everyday comfort and style."
+  },
+  {
+    "id": 2,
+    "name": "Leather Gray T-shirt for Men",
+    "category": "Men",
+    "price_paise": 40000,
+    "image": "/products/topm1.jpg",
+    "stock": 20,
+    "active": true,
+    "description": "Leather Gray T-shirt for Men. A versatile addition to your men wardrobe, selected for everyday comfort and style."
+  },
+  {
+    "id": 3,
+    "name": "Plain Purple Corporate Gown",
+    "category": "Women",
+    "price_paise": 45000,
+    "image": "/products/ld1.jpg",
+    "stock": 20,
+    "active": true,
+    "description": "Plain Purple Corporate Gown. A versatile addition to your women wardrobe, selected for everyday comfort and style."
+  },
+  {
+    "id": 4,
+    "name": "UniSex Blue T-Shirt Simple",
+    "category": "Unisex",
+    "price_paise": 50000,
+    "image": "/products/ml1.jpg",
+    "stock": 20,
+    "active": true,
+    "description": "UniSex Blue T-Shirt Simple. A versatile addition to your unisex wardrobe, selected for everyday comfort and style."
+  },
+  {
+    "id": 5,
+    "name": "Stunning Kids Gown Pant",
+    "category": "Kids",
+    "price_paise": 128000,
+    "image": "/products/tr1.jpg",
+    "stock": 20,
+    "active": true,
+    "description": "Stunning Kids Gown Pant. A versatile addition to your kids wardrobe, selected for everyday comfort and style."
+  },
+  {
+    "id": 6,
+    "name": "Elegant Long Evening Gown",
+    "category": "Women",
+    "price_paise": 140000,
+    "image": "/products/ld3.jpg",
+    "stock": 20,
+    "active": true,
+    "description": "Elegant Long Evening Gown. A versatile addition to your women wardrobe, selected for everyday comfort and style."
+  },
+  {
+    "id": 7,
+    "name": "Cute Unisex Night Wear",
+    "category": "Unisex",
+    "price_paise": 55000,
+    "image": "/products/gown2.jpg",
+    "stock": 20,
+    "active": true,
+    "description": "Cute Unisex Night Wear. A versatile addition to your unisex wardrobe, selected for everyday comfort and style."
+  },
+  {
+    "id": 8,
+    "name": "Coffe Brown Coporate Men",
+    "category": "Men",
+    "price_paise": 66000,
+    "image": "/products/topm2.jpg",
+    "stock": 20,
+    "active": true,
+    "description": "Coffe Brown Coporate Men. A versatile addition to your men wardrobe, selected for everyday comfort and style."
+  },
+  {
+    "id": 9,
+    "name": "Plain T-Shirt For Men",
+    "category": "Men",
+    "price_paise": 69000,
+    "image": "/products/ml3.jpg",
+    "stock": 20,
+    "active": true,
+    "description": "Plain T-Shirt For Men. A versatile addition to your men wardrobe, selected for everyday comfort and style."
+  },
+  {
+    "id": 10,
+    "name": "Simple Kiddes Boys Wear",
+    "category": "Kids",
+    "price_paise": 99000,
+    "image": "/products/topm3.jpg",
+    "stock": 20,
+    "active": true,
+    "description": "Simple Kiddes Boys Wear. A versatile addition to your kids wardrobe, selected for everyday comfort and style."
+  },
+  {
+    "id": 11,
+    "name": "Elegant Long Evening Gown",
+    "category": "Women",
+    "price_paise": 110000,
+    "image": "/products/gown3.jpg",
+    "stock": 20,
+    "active": true,
+    "description": "Elegant Long Evening Gown. A versatile addition to your women wardrobe, selected for everyday comfort and style."
+  },
+  {
+    "id": 12,
+    "name": "Long Joggers Unisex pant",
+    "category": "Unisex",
+    "price_paise": 120000,
+    "image": "/products/tr3.jpg",
+    "stock": 20,
+    "active": true,
+    "description": "Long Joggers Unisex pant. A versatile addition to your unisex wardrobe, selected for everyday comfort and style."
+  },
+  {
+    "id": 13,
+    "name": "Elegant Long Evening Gown",
+    "category": "Women",
+    "price_paise": 130000,
+    "image": "/products/gown4.jpg",
+    "stock": 20,
+    "active": true,
+    "description": "Elegant Long Evening Gown. A versatile addition to your women wardrobe, selected for everyday comfort and style."
+  },
+  {
+    "id": 14,
+    "name": "Kids Sweater Unisex Black",
+    "category": "Unisex",
+    "price_paise": 65000,
+    "image": "/products/tr2.jpg",
+    "stock": 20,
+    "active": true,
+    "description": "Kids Sweater Unisex Black. A versatile addition to your unisex wardrobe, selected for everyday comfort and style."
+  },
+  {
+    "id": 15,
+    "name": "White Long Sleeve Bodycon",
+    "category": "Women",
+    "price_paise": 45000,
+    "image": "/products/ld4.jpg",
+    "stock": 20,
+    "active": true,
+    "description": "White Long Sleeve Bodycon. A versatile addition to your women wardrobe, selected for everyday comfort and style."
+  },
+  {
+    "id": 16,
+    "name": "Purple body Sleeve top",
+    "category": "Women",
+    "price_paise": 80000,
+    "image": "/products/ld5.jpg",
+    "stock": 20,
+    "active": true,
+    "description": "Purple body Sleeve top. A versatile addition to your women wardrobe, selected for everyday comfort and style."
+  },
+  {
+    "id": 17,
+    "name": "Simple white short skirt",
+    "category": "Women",
+    "price_paise": 100000,
+    "image": "/products/ld6.jpg",
+    "stock": 20,
+    "active": true,
+    "description": "Simple white short skirt. A versatile addition to your women wardrobe, selected for everyday comfort and style."
+  }
+]

@@ -1,0 +1,8 @@
+services:
+  backend:
+    environment:
+      SMTP_HOST: ${SMTP_HOST:?Set SMTP_HOST in backend/.env}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_STARTTLS: ${SMTP_STARTTLS:-true}
+      SMTP_USERNAME: ${SMTP_USERNAME:?Set SMTP_USERNAME in backend/.env}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:?Set SMTP_PASSWORD privately in backend/.env}
